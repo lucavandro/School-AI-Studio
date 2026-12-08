@@ -7713,7 +7713,7 @@ server.timeout = 0; // Disable socket timeout for large model uploads/downloads
 server.listen(PORT_FRONTEND, process.env.UAIS_HOST || "127.0.0.1", () => {
   console.log("");
   console.log("  ============================================================");
-  console.log("   UNCENSORED AI STUDIO      |  Running");
+  console.log("   School AI Studio      |  Running");
   console.log("   Server Build: " + SERVER_BUILD);
   console.log("   Frontend : http://localhost:" + PORT_FRONTEND);
   console.log("   Image API: http://127.0.0.1:" + PORT_BACKEND);

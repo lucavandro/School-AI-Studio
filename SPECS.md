@@ -56,6 +56,8 @@ Il [catalogo JSON](scripts/config/school-text-models.json) contiene nomi dei fil
 
 ## Criteri di accettazione del primo percorso
 
+Il launcher Windows, la preparazione iniziale e la scheda del browser mostrano il nome School AI Studio. All'avvio, il launcher aggiorna il frontend se la build installata contiene ancora il titolo precedente.
+
 1. Avviando l'app su Windows, uno studente trova subito le due proposte iniziali e può aprire il resto del catalogo su richiesta.
 2. Prima di scaricare vede autore, dimensione del download e una spiegazione breve della quantizzazione. Al completamento il file viene verificato tramite SHA-256 prima di risultare disponibile per il caricamento. Se download, verifica o caricamento falliscono, l'app mostra in quale fase si è verificato il problema e consente di riprovare.
 3. Dopo la preparazione, con la rete disattivata, lo studente carica un modello installato sulla CPU, invia un prompt in italiano e riceve una risposta. In chat vede quale modello è attivo e la velocità di generazione.

@@ -1,6 +1,7 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
-title Uncensored AI Studio
+set "APP_NAME=School AI Studio"
+title %APP_NAME%
 cd /d "%~dp0"
 
 set APP=%~dp0app
@@ -57,13 +58,13 @@ goto :run_setup
 :run_setup
 echo.
 echo  ============================================================
-echo   UNCENSORED AI STUDIO      ^|  %SETUP_MODE%
+echo   %APP_NAME%      ^|  %SETUP_MODE%
 echo  ============================================================
 echo.
 if "%SETUP_MODE%"=="First-Time Setup" (
     echo  This looks like your first run. Setting up automatically...
 ) else (
-    echo  Uncensored AI Studio needs a quick repair before launch.
+    echo  %APP_NAME% needs a quick repair before launch.
 )
 if not "%SETUP_REASON%"=="" echo  Reason: %SETUP_REASON%
 echo  Models are not downloaded during setup. Download or import them in the app.
@@ -89,11 +90,22 @@ goto :launch
 
 :: -- Launch -------------------------------------------------------------------
 :launch
+:: Refresh the frontend once when upgrading from a build with the previous title.
+findstr /L /C:"<title>%APP_NAME%</title>" "%DIST%" >nul
+if errorlevel 1 (
+    call :refresh_frontend
+    if errorlevel 1 (
+        echo  [ERROR] Impossibile aggiornare il frontend.
+        pause
+        exit /b 1
+    )
+)
+
 :: Keep the llama.cpp backend on the pinned release (existing installs never re-run setup).
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\setup\update-llama.ps1"
 echo.
 echo  ============================================================
-echo   UNCENSORED AI STUDIO      ^|  Launching...
+echo   %APP_NAME%      ^|  Launching...
 echo  ============================================================
 echo.
 
@@ -108,7 +120,7 @@ for /f "tokens=5" %%a in ('netstat -aon 2^>nul ^| findstr ":8080 "') do taskkill
 for /f "tokens=5" %%a in ('netstat -aon 2^>nul ^| findstr ":%LLM_PORT% "') do taskkill /f /pid %%a >nul 2>nul
 
 :: Start frontend server + backend manager (serve.cjs manages sd-vulkan.exe)
-echo  Starting Uncensored AI Studio...
+echo  Starting %APP_NAME%...
 echo  Opening browser at http://localhost:%FRONTEND_PORT%...
 start /b cmd /c "timeout /t 2 >nul && start http://localhost:%FRONTEND_PORT%"
 
@@ -126,6 +138,13 @@ echo  ============================================================
 echo.
 
 "%NODE%" "%SERVE%"
+exit /b %ERRORLEVEL%
+
+:refresh_frontend
+setlocal
+set "PATH=%APP%\tools\node-win;%PATH%"
+echo  Aggiornamento del frontend di %APP_NAME%...
+call "%NPM%" --prefix "%APP%\frontend" run build
 exit /b %ERRORLEVEL%
 
 :resolve_frontend_port

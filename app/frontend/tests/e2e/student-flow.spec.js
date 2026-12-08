@@ -7,6 +7,11 @@ test.beforeEach(async ({ page }) => {
   await page.route(/\/(?:api|sdapi)\//, (route) => route.fulfill({ json: {} }));
 });
 
+test("the browser tab identifies the app as School AI Studio", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("School AI Studio");
+});
+
 test("the text catalog starts with two models and expands on demand", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Models", exact: true }).click();

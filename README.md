@@ -109,7 +109,7 @@ It unifies four major local AI capabilities into one high-performance desktop in
 To avoid exhausting system RAM or VRAM, text and image engines are mutually exclusive by default. You can switch between workspaces inside the UI:
 
 *   **Image Generation Workspace:** Uses a dedicated `stable-diffusion.cpp` backend node. Model weights are stored in `app/models/`.
-*   **Text Chat Workspace:** Uses a portable `llama.cpp` server backend. Model weights (.gguf) are stored in `app/llm-models/`. A small Qwen2.5 Coder starter model can be downloaded directly from the Text Chat panel.
+*   **Text Chat Workspace:** Uses a portable `llama.cpp` server backend. Model weights (.gguf) are stored in `app/llm-models/`. The Models tab opens with LFM3-1.7B and MiniCPM5-2B. Expand the text catalog for alternatives, including K2 Horizon 3.7B. Catalog downloads are verified against their published SHA-256 checksums. On a new profile, chat defaults to CPU, 2,048 context tokens, and a 512-token answer limit.
 *   **Speech Worker (Whisper):** Runs a localized `whisper-cli` process to convert your vocal input to text.
 *   **Audio Output (Kokoro TTS):** Utilizes `kokoro-js` locally on the server side to read responses in natural voices.
 

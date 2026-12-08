@@ -154,15 +154,15 @@ function App() {
       } catch (_) {}
     }
     return {
-      contextSize: 0,
+      contextSize: 2048,
       temperature: 0.7,
       systemPrompt: "You are a helpful local AI assistant.",
-      threads: Math.max(4, Math.min(16, (navigator.hardwareConcurrency || 4) - 2)),
+      threads: Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1)),
       enableThinking: false,
       // New performance settings
-      gpuLayers: -1,
-      maxTokens: 1024,
-      responseTokenMode: "auto",
+      gpuLayers: 0,
+      maxTokens: 512,
+      responseTokenMode: "manual",
       topP: 0.95,
       topK: 40,
       minP: 0.05,
@@ -178,7 +178,7 @@ function App() {
       defragThold: 0.1,
       batchSize: 512,
       ubatchSize: 512,
-      preferredBackend: "auto",
+      preferredBackend: "cpu",
     };
   });
 

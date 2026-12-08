@@ -1,4 +1,5 @@
-import { defineConfig } from "vite";
+import { fileURLToPath } from "node:url";
+import { defineConfig, searchForWorkspaceRoot } from "vite";
 import react from "@vitejs/plugin-react";
 
 const host = process.env.TAURI_DEV_HOST;
@@ -15,6 +16,12 @@ export default defineConfig(async () => ({
 
   clearScreen: false,
   server: {
+    fs: {
+      allow: [
+        searchForWorkspaceRoot(process.cwd()),
+        fileURLToPath(new URL("../../scripts/config/school-text-models.json", import.meta.url)),
+      ],
+    },
     port: 1420,
     strictPort: true,
     host: host || false,

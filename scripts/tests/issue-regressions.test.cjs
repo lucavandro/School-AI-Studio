@@ -303,13 +303,28 @@ test("issue 82: speech upload converts any browser-decodable audio to 16 kHz WAV
   assert.match(read("scripts/server/serve.cjs"), /readBinaryBody\(req, limitBytes = 1024 \* 1024 \* 1024\)/);
 });
 
-test("issue 87: vision catalog models ship matching projectors and never borrow another model's", () => {
-  const manager = read("app/frontend/src/components/ModelManager.jsx");
-  assert.match(manager, /mmproj-Qwen2\.5-VL-3B-Instruct-Q8_0\.gguf/);
-  assert.match(manager, /mmproj-Qwen2\.5-VL-7B-Instruct-Q8_0\.gguf/);
+test("issue 87: imported vision models never borrow another model's projector", () => {
   const server = read("scripts/server/serve.cjs");
   assert.match(server, /lower\.includes\("qwen2\.5-vl"\)/);
   assert.doesNotMatch(server, /lower === "mmproj-model-f16\.gguf" \|\| lower\.includes\("mmproj"\)/);
+});
+
+test("the school catalog starts with two verified text models and offers K2 Horizon 3.7B separately", () => {
+  const [starters, others] = require("../config/school-text-models.json");
+  assert.deepEqual(starters.items.map(({ filename }) => filename), [
+    "LFM3-1.7B-Q4_K_M.gguf",
+    "MiniCPM5-2B-Q4_K_M.gguf",
+  ]);
+  assert.ok(others.items.some(({ filename }) => filename === "K2-Horizon-4B-Q4_K_M.gguf"));
+  for (const model of [...starters.items, ...others.items]) {
+    assert.match(model.sha256, /^[a-f0-9]{64}$/);
+    assert.equal(new URL(model.url).hostname, "huggingface.co");
+    const [publisher, repo, action, revision, filename] = new URL(model.url).pathname.slice(1).split("/");
+    assert.equal(model.pageUrl, `https://huggingface.co/${publisher}/${repo}`);
+    assert.equal(action, "resolve");
+    assert.match(revision, /^[a-f0-9]{40}$/);
+    assert.equal(filename, model.filename);
+  }
 });
 
 test("issue 86: image backend validation keeps the real failure reason", () => {

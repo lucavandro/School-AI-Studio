@@ -1,3 +1,4 @@
+import TEXT_MODEL_LIBRARY from "../../../../scripts/config/school-text-models.json";
 import React, { memo, useState, useEffect, useCallback } from "react";
 import { FolderOpen, DownloadCloud, Loader2, Trash2, Square, AlertTriangle, Search, X, Link, Link2, HardDrive, Copy, Plus, MoreHorizontal, ExternalLink, Check } from "lucide-react";
 import "../styles/models.css";
@@ -22,7 +23,6 @@ import {
   deleteLlmModel,
   importLlmModel,
   getLlmStatus,
-  searchHuggingFaceModels,
   listSpeechModels,
   startSpeech,
   stopSpeech,
@@ -110,11 +110,6 @@ function describeModelFile(filename, fallbackName) {
 }
 
 
-const MODEL_FILTERS = [
-  { id: "vision", label: "Vision" },
-  { id: "uncensored", label: "Uncensored" },
-];
-
 const MODEL_LIBRARY = [
   {
     group: "SDXL — best quality",
@@ -183,95 +178,6 @@ const MODEL_LIBRARY = [
         notes: "Semi-realistic, 2.5D, anime, fantasy, and stylized digital art.",
         url: "https://huggingface.co/danbrown/RevAnimated-v1-2-2/resolve/main/rev-animated-v1-2-2.safetensors",
         recommendedTiers: ["Low"],
-      },
-    ],
-  },
-];
-
-const TEXT_MODEL_LIBRARY = [
-  {
-    group: "Recommended text models (llama.cpp)",
-    items: [
-      {
-        name: "Qwen2.5 Coder 0.5B Instruct Q4_K_M",
-        filename: "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
-        format: "GGUF",
-        approxSize: "491 MB",
-        resolution: "N/A",
-        notes: "Extremely fast, lightweight assistant, perfect for low RAM/VRAM machines.",
-        url: "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
-        recommendedTiers: ["Low"],
-      },
-      {
-        name: "SmolLM2 1.7B Instruct Q4_K_M",
-        filename: "smollm2-1.7b-instruct-q4_k_m.gguf",
-        format: "GGUF",
-        approxSize: "1.1 GB",
-        resolution: "N/A",
-        notes: "Excellent lightweight assistant with strong logic, reasoning, and prompt expansion capabilities.",
-        url: "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF/resolve/main/smollm2-1.7b-instruct-q4_k_m.gguf",
-        recommendedTiers: ["Low"],
-      },
-      {
-        name: "Qwen2.5-Coder-7B-Instruct",
-        filename: "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
-        format: "GGUF",
-        size: "4.7 GB",
-        approxSize: "4.7 GB",
-        resolution: "N/A",
-        notes: "Highly intelligent coding and text assistant. Recommended for mid/high tier systems.",
-        url: "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
-        recommendedTiers: ["Mid", "High"],
-      },
-      {
-        name: "Llama-3.1-8B-Instruct",
-        filename: "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
-        format: "GGUF",
-        size: "4.9 GB",
-        approxSize: "4.9 GB",
-        resolution: "N/A",
-        notes: "Excellent general-purpose text model. Recommended for high-tier systems.",
-        url: "https://huggingface.co/lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
-        recommendedTiers: ["High"],
-      },
-      {
-        name: "LLaVA 1.5 7B",
-        filename: "ggml-model-q4_k.gguf",
-        format: "GGUF",
-        size: "4.5 GB",
-        approxSize: "4.5 GB",
-        resolution: "N/A",
-        notes: "Multimodal model capable of understanding images. Downloads companion vision projector automatically.",
-        url: "https://huggingface.co/mys/ggml_llava-v1.5-7b/resolve/main/ggml-model-q4_k.gguf",
-        projectorUrl: "https://huggingface.co/mys/ggml_llava-v1.5-7b/resolve/main/mmproj-model-f16.gguf",
-        projectorFilename: "mmproj-model-f16.gguf",
-        recommendedTiers: ["Mid", "High"],
-      },
-      {
-        name: "Qwen2.5-VL 3B Instruct (Vision)",
-        filename: "Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
-        format: "GGUF",
-        size: "2.8 GB",
-        approxSize: "2.8 GB",
-        resolution: "N/A",
-        notes: "Small vision model: describes images, reads text and screenshots. Downloads its vision projector (mmproj) automatically.",
-        url: "https://huggingface.co/ggml-org/Qwen2.5-VL-3B-Instruct-GGUF/resolve/main/Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf",
-        projectorUrl: "https://huggingface.co/ggml-org/Qwen2.5-VL-3B-Instruct-GGUF/resolve/main/mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf",
-        projectorFilename: "mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf",
-        recommendedTiers: ["Low", "Mid"],
-      },
-      {
-        name: "Qwen2.5-VL 7B Instruct (Vision)",
-        filename: "Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
-        format: "GGUF",
-        size: "5.5 GB",
-        approxSize: "5.5 GB",
-        resolution: "N/A",
-        notes: "Stronger vision model for documents, charts and detailed image questions. Downloads its vision projector (mmproj) automatically.",
-        url: "https://huggingface.co/ggml-org/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf",
-        projectorUrl: "https://huggingface.co/ggml-org/Qwen2.5-VL-7B-Instruct-GGUF/resolve/main/mmproj-Qwen2.5-VL-7B-Instruct-Q8_0.gguf",
-        projectorFilename: "mmproj-Qwen2.5-VL-7B-Instruct-Q8_0.gguf",
-        recommendedTiers: ["Mid", "High"],
       },
     ],
   },
@@ -392,7 +298,7 @@ function ModelManager({
   specs,
   textSettings,
 }) {
-  const [activeModelType, setActiveModelType] = useState("image"); // "image", "text", "speech", or "tts"
+  const [activeModelType, setActiveModelType] = useState("text");
   const [localModels, setLocalModels] = useState([]);
   const [isLoadingModels, setIsLoadingModels] = useState(true);
   const [downloadingModelId, setDownloadingModelId] = useState(null);
@@ -416,15 +322,7 @@ function ModelManager({
   const [activeTtsModel, setActiveTtsModel] = useState(null);
   const [ttsRunning, setTtsRunning] = useState(false);
   const [modelSearch, setModelSearch] = useState("");
-  const [selectedFilters, setSelectedFilters] = useState([]);
-  const [huggingFaceModels, setHuggingFaceModels] = useState([]);
-  const [isSearchingModels, setIsSearchingModels] = useState(false);
-  const [modelSearchError, setModelSearchError] = useState("");
-  const [hasHuggingFaceResults, setHasHuggingFaceResults] = useState(false);
-  const [modelSearchPage, setModelSearchPage] = useState(1);
-  const [hasMoreModels, setHasMoreModels] = useState(false);
-  const [isLoadingMoreModels, setIsLoadingMoreModels] = useState(false);
-  const searchRequestRef = React.useRef(0);
+  const [showOtherTextModels, setShowOtherTextModels] = useState(false);
   // "Add model" opens the URL / import form; rowMenu is the filename whose "..." menu is open
   const [addOpen, setAddOpen] = useState(false);
   // How the add panel adds a model: "link" (download URL), "inplace" (use a file where it is), "import" (copy)
@@ -464,10 +362,6 @@ function ModelManager({
     backendOptions?.options?.some((opt) => opt.id === "apple-npu") ||
     backendOptions?.unavailable?.some((opt) => opt.id === "apple-npu")
   );
-  const displayedHuggingFaceModels = huggingFaceModels.filter((model) => (
-    selectedFilters.every((filterId) => model.tags?.includes(filterId))
-  ));
-
   const getModelTypeLabel = (type) => {
     if (type === "image") return "Image";
     if (type === "text") return "Text";
@@ -524,10 +418,7 @@ function ModelManager({
       visibleModelLibrary = [...visibleModelLibrary, ...COREML_MODEL_LIBRARY];
     }
   } else if (activeModelType === "text") {
-    visibleModelLibrary = [{
-      group: "Recommended text models from Hugging Face",
-      items: hasHuggingFaceResults ? displayedHuggingFaceModels : TEXT_MODEL_LIBRARY[0].items,
-    }];
+    visibleModelLibrary = TEXT_MODEL_LIBRARY;
   } else if (activeModelType === "speech") {
     visibleModelLibrary = [{
       group: "Whisper speech models",
@@ -543,69 +434,6 @@ function ModelManager({
     visibleModelLibrary = TTS_MODEL_LIBRARY;
   }
 
-  useEffect(() => {
-    if (activeModelType !== "text") return;
-    const requestId = ++searchRequestRef.current;
-    const timer = setTimeout(async () => {
-      setIsSearchingModels(true);
-      setModelSearchError("");
-      try {
-        const result = await searchHuggingFaceModels(modelSearch, selectedFilters, 1);
-        if (requestId !== searchRequestRef.current) return;
-        const matchingModels = result.models.filter((model) => (
-          selectedFilters.every((filterId) => model.tags?.includes(filterId))
-        ));
-        setHuggingFaceModels(matchingModels);
-        setHasHuggingFaceResults(true);
-        setModelSearchPage(1);
-        setHasMoreModels(result.hasMore);
-      } catch (err) {
-        if (requestId !== searchRequestRef.current) return;
-        setHuggingFaceModels([]);
-        setHasHuggingFaceResults(false);
-        setHasMoreModels(false);
-        setModelSearchError(err.message || "Could not search Hugging Face.");
-      } finally {
-        if (requestId === searchRequestRef.current) setIsSearchingModels(false);
-      }
-    }, modelSearch ? 400 : 0);
-    return () => clearTimeout(timer);
-  }, [activeModelType, modelSearch, selectedFilters]);
-
-  const toggleModelFilter = (filterId) => {
-    setSelectedFilters((current) => (
-      current.includes(filterId)
-        ? current.filter((id) => id !== filterId)
-        : [...current, filterId]
-    ));
-  };
-
-  const handleLoadMoreModels = async () => {
-    if (isLoadingMoreModels || !hasMoreModels) return;
-    const nextPage = modelSearchPage + 1;
-    setIsLoadingMoreModels(true);
-    setModelSearchError("");
-    try {
-      const [result] = await Promise.all([
-        searchHuggingFaceModels(modelSearch, selectedFilters, nextPage),
-        new Promise((resolve) => setTimeout(resolve, 350)),
-      ]);
-      const matchingModels = result.models.filter((model) => (
-        selectedFilters.every((filterId) => model.tags?.includes(filterId))
-      ));
-      setHuggingFaceModels((current) => {
-        const known = new Set(current.map((model) => model.id));
-        return [...current, ...matchingModels.filter((model) => !known.has(model.id))];
-      });
-      setModelSearchPage(result.page);
-      setHasMoreModels(result.hasMore);
-    } catch (err) {
-      setModelSearchError(err.message || "Could not load more Hugging Face models.");
-    } finally {
-      setIsLoadingMoreModels(false);
-    }
-  };
-  
   const getLocalModelInfo = (modelId) => localModels.map(normalizeModel).find((model) => model.filename === modelId);
 
   const fetchModels = useCallback(async () => {
@@ -1486,19 +1314,16 @@ function ModelManager({
   const isUrlDownloading = Boolean(downloadingModelId);
   const fileInputRef = React.useRef(null);
 
-  // Client-side name filter for both lists. On the Text tab the same query also
-  // drives the Hugging Face search (see the effect above), so remote results are
-  // not filtered a second time.
   const query = modelSearch.trim().toLowerCase();
   const matchesQuery = (...values) => !query || values.some((value) => String(value || "").toLowerCase().includes(query));
   const filteredLocalModels = displayedLocalModels.filter((model) => matchesQuery(model.filename, model.name));
-  const libraryUsesRemoteSearch = activeModelType === "text" && hasHuggingFaceResults;
-  const filteredLibrary = visibleModelLibrary
+  const librarySections = activeModelType === "text" && !showOtherTextModels && !query
+    ? visibleModelLibrary.slice(0, 1)
+    : visibleModelLibrary;
+  const filteredLibrary = librarySections
     .map((section) => ({
       ...section,
-      items: libraryUsesRemoteSearch
-        ? section.items
-        : section.items.filter((model) => matchesQuery(model.name, model.filename)),
+      items: section.items.filter((model) => matchesQuery(model.name, model.filename, model.notes)),
     }))
     .filter((section) => section.items.length > 0);
 
@@ -1697,8 +1522,8 @@ function ModelManager({
                   type="search"
                   value={modelSearch}
                   onChange={(event) => setModelSearch(event.target.value)}
-                  placeholder={activeModelType === "text" ? "Search models and Hugging Face" : "Search models"}
-                  aria-label={activeModelType === "text" ? "Search models and Hugging Face" : "Search models"}
+                  placeholder="Search models"
+                  aria-label="Search models"
                 />
                 {modelSearch && (
                   <button type="button" className="models-search-clear" onClick={() => setModelSearch("")} aria-label="Clear search">
@@ -2042,55 +1867,17 @@ function ModelManager({
           <h2 className="page-section-label">Library</h2>
 
           {activeModelType === "text" && (
-            <div className="models-library-tools">
-              <div className="models-filter-row" role="group" aria-label="Hugging Face filters">
-                {MODEL_FILTERS.map((filter) => {
-                  const selected = selectedFilters.includes(filter.id);
-                  return (
-                    <button
-                      key={filter.id}
-                      type="button"
-                      className="models-filter-chip"
-                      onClick={() => toggleModelFilter(filter.id)}
-                      aria-pressed={selected}
-                    >
-                      {filter.label}
-                      {selected && <X size={12} aria-hidden="true" />}
-                    </button>
-                  );
-                })}
-                {selectedFilters.length > 0 && (
-                  <button type="button" className="models-link-btn" onClick={() => setSelectedFilters([])}>
-                    Clear filters
-                  </button>
-                )}
-              </div>
-              {isSearchingModels && (
-                <div className="models-scanning models-scanning-inline" role="status">
-                  <Loader2 size={14} className="models-spin" aria-hidden="true" />
-                  <span>Searching Hugging Face…</span>
-                </div>
-              )}
-              {modelSearchError && (
-                <p className="models-warning" role="status">
-                  {modelSearchError} Showing the built-in list instead.
-                </p>
-              )}
-            </div>
+            <details className="models-library-tools">
+              <summary>Che cosa significa Q4_K_M?</summary>
+              <p>La quantizzazione rappresenta i pesi del modello con meno precisione. Riduce lo spazio su disco e in memoria e può cambiare le risposte. Q4_K_M usa una quantizzazione a circa 4 bit. Q8_0 usa circa 8 bit.</p>
+            </details>
           )}
 
-          {filteredLibrary.length === 0 && !(activeModelType === "text" && isSearchingModels) && (
+          {filteredLibrary.length === 0 && (
             <div className="row-list">
               <div className="empty-state">
                 <div className="empty-state-title">
-                  {activeModelType === "text" && hasHuggingFaceResults
-                    ? "No single-file GGUF models match"
-                    : query ? `Nothing in the library matches "${modelSearch.trim()}"` : "The library is empty for this type"}
-                </div>
-                <div>
-                  {activeModelType === "text" && hasHuggingFaceResults
-                    ? "Try another search or remove a filter."
-                    : "Try a different name, or add one with a download link."}
+                  {query ? `Nothing in the library matches "${modelSearch.trim()}"` : "The library is empty for this type"}
                 </div>
               </div>
             </div>
@@ -2192,16 +1979,15 @@ function ModelManager({
             </section>
           ))}
 
-          {activeModelType === "text" && hasHuggingFaceResults && hasMoreModels && !isSearchingModels && (
+          {activeModelType === "text" && !query && (
             <div className="models-load-more">
               <button
                 type="button"
                 className="btn"
-                onClick={handleLoadMoreModels}
-                disabled={isLoadingMoreModels}
+                aria-expanded={showOtherTextModels}
+                onClick={() => setShowOtherTextModels((visible) => !visible)}
               >
-                {isLoadingMoreModels && <Loader2 size={14} className="models-spin" aria-hidden="true" />}
-                <span>{isLoadingMoreModels ? "Loading more…" : "Load more"}</span>
+                {showOtherTextModels ? "Mostra solo i modelli iniziali" : "Mostra altri modelli"}
               </button>
             </div>
           )}

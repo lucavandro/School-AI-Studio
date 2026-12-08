@@ -6,12 +6,17 @@
 const http     = require("http");
 const https    = require("https");
 const fs       = require("fs");
+const { createHash } = require("node:crypto");
 const net      = require("net");
 const os       = require("os");
 const path     = require("path");
 const { spawn, spawnSync, execSync, exec, execFile } = require("child_process");
 const { comprehensiveWebSearch } = require("../search/core");
 const { detectModelKindCached } = require("./model-kind.cjs");
+const schoolTextModelGroups = require("../config/school-text-models.json");
+const schoolTextModelsByUrl = new Map(
+  schoolTextModelGroups.flatMap((group) => group.items.map((model) => [model.url, model])),
+);
 
 // HTTP keep-alive agent for llama-server (eliminates TCP handshake per request)
 const llmHttpAgent = new http.Agent({
@@ -1546,24 +1551,11 @@ function getHardwareSpecs() {
       }
     ];
   } else {
-    recommended_models = [
-      {
-        name: "Qwen 2.5 Coder 0.5B Instruct (Q4_K_M)",
-        filename: "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
-        approxSize: "491 MB",
-        url: "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
-        notes: "Extremely fast, lightweight assistant, perfect for low RAM/VRAM machines.",
-        reason: tierReason
-      },
-      {
-        name: "SmolLM2 1.7B Instruct (Q4_K_M)",
-        filename: "smollm2-1.7b-instruct-q4_k_m.gguf",
-        approxSize: "1.1 GB",
-        url: "https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF/resolve/main/smollm2-1.7b-instruct-q4_k_m.gguf",
-        notes: "Excellent lightweight assistant with strong logic, reasoning, and prompt expansion capabilities.",
-        reason: tierReason
-      }
-    ];
+    recommended_models = schoolTextModelGroups[0].items.map((model) => ({
+      ...model,
+      approxSize: model.size,
+      reason: tierReason,
+    }));
   }
 
   return {
@@ -5384,7 +5376,7 @@ function getModelDownloadUrlIssue(url) {
   return "";
 }
 
-function startModelDownload(url, overrideFilename = null, targetDir = MODELS, kind = "image", redirectCount = 0) {
+function startModelDownload(url, overrideFilename = null, targetDir = MODELS, kind = "image", redirectCount = 0, expectedSha256 = "") {
   if (downloadState.active && !overrideFilename) {
     console.log("  [download] Already downloading a model");
     return;
@@ -5479,7 +5471,7 @@ function startModelDownload(url, overrideFilename = null, targetDir = MODELS, ki
       fileStream.close();
       try { fs.unlinkSync(tempPath); } catch (_) {}
       activeDownload = null;
-      startModelDownload(redirectUrl, filename, targetDir, kind, redirectCount + 1);
+      startModelDownload(redirectUrl, filename, targetDir, kind, redirectCount + 1, expectedSha256);
       return;
     }
 
@@ -5497,12 +5489,14 @@ function startModelDownload(url, overrideFilename = null, targetDir = MODELS, ki
 
     const totalBytes = parseInt(response.headers["content-length"], 10) || 0;
     downloadState.totalBytes = totalBytes;
+    const hash = expectedSha256 ? createHash("sha256") : null;
     let downloadedBytes = 0;
     let startTime = Date.now();
     let lastTime = startTime;
     let lastDownloaded = 0;
 
     response.on("data", (chunk) => {
+      hash?.update(chunk);
       downloadedBytes += chunk.length;
       downloadState.downloadedBytes = downloadedBytes;
       // Wait for the disk to catch up so slow drives (USB sticks) don't buffer the whole file in memory
@@ -5548,6 +5542,10 @@ function startModelDownload(url, overrideFilename = null, targetDir = MODELS, ki
       }
 
       fileStream.end(() => {
+        if (hash && hash.digest("hex") !== expectedSha256) {
+          failDownload(`Verifica SHA-256 fallita per ${filename}. Scarica nuovamente il modello.`);
+          return;
+        }
         try {
           if (totalBytes > 0) {
             const writtenBytes = fs.statSync(tempPath).size;
@@ -7285,10 +7283,11 @@ async function getLlmfitRecommendations(useCase = "chat", limit = 10) {
       if (!filename.toLowerCase().endsWith(".gguf")) {
         return json(res, 400, { ok: false, error: "Text model URL must point to a .gguf file." });
       }
-      const projector = body.projectorUrl && body.projectorFilename
+      const catalogModel = schoolTextModelsByUrl.get(directUrl);
+      const projector = catalogModel ? null : body.projectorUrl && body.projectorFilename
         ? { url: String(body.projectorUrl), filename: path.basename(String(body.projectorFilename)) }
         : await resolveHuggingFaceProjector(directUrl, filename);
-      startModelDownload(directUrl, filename, LLM_MODELS, "text");
+      startModelDownload(directUrl, filename, LLM_MODELS, "text", 0, catalogModel?.sha256);
       return json(res, 200, {
         ok: true,
         message: "Text model download started",

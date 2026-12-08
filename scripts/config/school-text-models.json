@@ -1,0 +1,92 @@
+[
+  {
+    "group": "Modelli per iniziare",
+    "items": [
+      {
+        "name": "LFM3-1.7B · Q4_K_M",
+        "filename": "LFM3-1.7B-Q4_K_M.gguf",
+        "format": "GGUF",
+        "size": "1,10 GB",
+        "notes": "Liquid AI. Prima scelta per la chat in italiano.",
+        "pageUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+        "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf",
+        "sha256": "3793e1e6e2266919d6e015287221b41100175a98eddaba92e111aed3b05c93c4"
+      },
+      {
+        "name": "MiniCPM5-2B · Q4_K_M",
+        "filename": "MiniCPM5-2B-Q4_K_M.gguf",
+        "format": "GGUF",
+        "size": "1,56 GB",
+        "notes": "OpenBMB. Un secondo modello compatto per confrontare le risposte.",
+        "pageUrl": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF/resolve/8ad02b786ab81e33d465e1c80562640c55ab2877/MiniCPM5-2B-Q4_K_M.gguf",
+        "sha256": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd"
+      }
+    ]
+  },
+  {
+    "group": "Altri modelli",
+    "items": [
+      {
+        "name": "K2 Horizon 0.9B · Q4_K_M",
+        "filename": "K2-Horizon-1B-Q4_K_M.gguf",
+        "format": "GGUF",
+        "size": "666 MB",
+        "notes": "IFM. Il download più piccolo del catalogo. Ottimizzato per inglese e cinese.",
+        "pageUrl": "https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF",
+        "url": "https://huggingface.co/IFM/K2-Horizon-0.9B-GGUF/resolve/8055ef2dc1d1577663e03b64f0aaa06ac036d8ef/K2-Horizon-1B-Q4_K_M.gguf",
+        "sha256": "78bff592aeba235c767c93a0bda5870d5a4a8dca21c2a2d502930dd3078c79f2"
+      },
+      {
+        "name": "LFM3-1.7B · Q8_0",
+        "filename": "LFM3-1.7B-Q8_0.gguf",
+        "format": "GGUF",
+        "size": "1,85 GB",
+        "notes": "Liquid AI. Stesso modello di partenza, con pesi a precisione più alta.",
+        "pageUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+        "url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q8_0.gguf",
+        "sha256": "8f6b24182258205e9e01e21f1f24a1f208c1e8115578825d202ce39976af20b6"
+      },
+      {
+        "name": "Qwen3.5 2B · Q4_K_M",
+        "filename": "Qwen3.5-2B-Q4_K_M.gguf",
+        "format": "GGUF",
+        "size": "1,28 GB",
+        "notes": "Modello Qwen, quantizzato da Unsloth. Variante per la chat di testo.",
+        "pageUrl": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf",
+        "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"
+      },
+      {
+        "name": "Granite 4.2 3B · Q4_K_M",
+        "filename": "granite-4.2-3b-Q4_K_M.gguf",
+        "format": "GGUF",
+        "size": "2,24 GB",
+        "notes": "IBM. Modello multilingue testato dall’autore anche in italiano.",
+        "pageUrl": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF",
+        "url": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/c40945d71cd90f249a56985e8155551a9188dc30/granite-4.2-3b-Q4_K_M.gguf",
+        "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5"
+      },
+      {
+        "name": "Nemotron 3 Nano 4B · Q4_K_M",
+        "filename": "NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+        "format": "GGUF",
+        "size": "2,84 GB",
+        "notes": "NVIDIA. Modello di confronto con un file più grande.",
+        "pageUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/ba223d14e45525f7fae81db77ea8cabeb2fc6c25/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+        "sha256": "be5d9a656a51922f24f1f09a759cebb694e1f5d9728bf0ef9f8c972c5a0b5ef2"
+      },
+      {
+        "name": "K2 Horizon 3.7B · Q4_K_M",
+        "filename": "K2-Horizon-4B-Q4_K_M.gguf",
+        "format": "GGUF",
+        "size": "3,16 GB",
+        "notes": "IFM. Circa 5 miliardi di parametri totali. Richiede più RAM rispetto ai modelli iniziali.",
+        "pageUrl": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF",
+        "url": "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/resolve/839b82cdd4e8b7c824b509172ae0cd1fab56576e/K2-Horizon-4B-Q4_K_M.gguf",
+        "sha256": "07773aed93890d4f5d08b421430000d5c8d73cefc74fbdc32e67d820f23207b2"
+      }
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-param([string]$Release = "b11418")
+param([string]$Release = "b12969")
 
 $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path

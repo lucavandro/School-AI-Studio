@@ -1,5 +1,5 @@
 {
-  "llamaRelease": "b11418",
+  "llamaRelease": "b12969",
   "notes": "Portable llama.cpp backend manifest. Setup scripts may override the release with LLAMA_RELEASE or a script parameter.",
   "windows": {
     "cuda": "llama-{release}-bin-win-cuda-12.4-x64.zip",
